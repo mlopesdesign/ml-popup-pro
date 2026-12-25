@@ -1,119 +1,111 @@
 # Copyright (C) 2026 ML Lopes Design
-# This file is distributed under the GPL2+ license.
+# This file is distributed under the GPL2+.
 msgid ""
 msgstr ""
-"Project-Id-Version: ML Popup Pro 1.4.0\n"
-"Report-Msgid-Bugs-To: https://mlopesdesign.com.br/contato\n"
-"POT-Creation-Date: 2026-07-09 18:23+0000\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: pt_BR\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-25T01:51:18-03:00\n"
+"Project-Id-Version: ML Popup Pro 1.7.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ml-popup-pro\n"
 "X-Domain: ml-popup-pro\n"
-"X-Generator: Mavis POT generator\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
-# Common / global
+#. Plugin Name of the plugin
+#: ml-popup-pro.php:5
 msgid "ML Popup Pro"
 msgstr ""
 
-msgid "Unauthorized."
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: ml-popup-pro.php:7
+#: ml-popup-pro.php:21
+msgid "https://mlopesdesign.com.br"
 msgstr ""
 
-msgid "Security check failed."
+#. Description of the plugin
+#: ml-popup-pro.php:11
+msgid "Gerenciador premium de popups para WordPress. Campanhas, regras de exibição, agendamento, templates, analytics e shortcodes com identidade visual ML."
 msgstr ""
 
-# Dashboard
-msgid "Total de Impressões"
+#. Author of the plugin
+#: ml-popup-pro.php:19
+msgid "ML Lopes Design"
 msgstr ""
 
-msgid "Total de Cliques"
+#: admin/views/settings.php:49
+msgid "Configurações"
 msgstr ""
 
-msgid "Popups Ativos"
+#: admin/views/settings.php:50
+msgid "Configurações globais do plugin, armazenamento, consentimento, import e export."
 msgstr ""
 
-# Settings / Activation
-msgid "🔑 Ativação"
+#: admin/views/settings.php:56
+msgid "Global"
 msgstr ""
 
-msgid "Status:"
+#: admin/views/settings.php:57
+msgid "🎨 Identidade"
 msgstr ""
 
-msgid "Serial Pro"
+#: admin/views/settings.php:58
+msgid "Import / Export"
 msgstr ""
 
-msgid "Ativar"
+#: admin/views/settings.php:59
+msgid "🔄 Atualizações"
 msgstr ""
 
-msgid "Desativar licença"
+#: admin/views/settings.php:60
+msgid "🔑 Licença"
 msgstr ""
 
-msgid "Servidor de licença"
+#. translators: %s: feature name shown to the operator
+#: includes/class-mlpp-gates.php:117
+#, php-format
+msgid "“%s” fica liberado com o teste grátis ou a licença do ML Popup Pro."
 msgstr ""
 
-msgid "Recursos Pro"
+#: includes/class-mlpp-license.php:138
+msgid "Ative a licença (ou comece o teste grátis) para alterar o ML Popup Pro. Os popups publicados continuam aparecendo no site."
 msgstr ""
 
-msgid "Free"
+#: includes/class-mlpp-license.php:147
+msgid "sem licença ativa — o painel está só para leitura. Os popups publicados continuam aparecendo no site."
 msgstr ""
 
-msgid "Pro ativa"
+#: includes/class-mlpp-license.php:149
+msgid "Ativar licença"
 msgstr ""
 
-msgid "Pro expirada"
+#: includes/class-mlpp-license.php:246
+msgid "Licença ativada neste site."
 msgstr ""
 
-# Analytics
-msgid "Período"
+#: includes/class-mlpp-license.php:258
+msgid "Teste grátis de 30 dias ativo neste site."
 msgstr ""
 
-msgid "Popup"
+#: includes/class-mlpp-license.php:258
+msgid "Licença conferida."
 msgstr ""
 
-msgid "Dispositivo"
+#: includes/class-mlpp-license.php:266
+msgid "Licença removida deste site. A chave pode ser usada em outro site."
 msgstr ""
 
-# Templates
-msgid "Newsletter Signup"
+#: includes/class-mlpp-license.php:271
+msgid "Permissão insuficiente."
 msgstr ""
 
-msgid "Black Friday"
+#: includes/class-mlpp-security.php:8
+msgid "Você não tem permissão para fazer isso."
 msgstr ""
 
-msgid "Natal"
-msgstr ""
-
-msgid "Exit Survey"
-msgstr ""
-
-msgid "Frete Grátis"
-msgstr ""
-
-# Errors / notices
-msgid "Falha ao salvar:"
-msgstr ""
-
-msgid "Popup salvo com sucesso."
-msgstr ""
-
-msgid "Popup excluído."
-msgstr ""
-
-msgid "Configurações salvas."
-msgstr ""
-
-# LGPD
-msgid "Consent status"
-msgstr ""
-
-msgid "Awaiting user consent"
-msgstr ""
-
-#: includes/class-mlpp-frontend.php
-msgctxt "consent banner"
-msgid "Marketing and analytics cookies"
+#: includes/class-mlpp-security.php:15
+msgid "A verificação de segurança falhou. Recarregue a página e tente de novo."
 msgstr ""

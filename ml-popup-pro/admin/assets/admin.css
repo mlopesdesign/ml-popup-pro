@@ -490,8 +490,8 @@ body.admin-bar #mlpp-toast-area{top:50px}
 }
 
 /* ------------------------------------------------ Paleta oficial ML: base escura */
-body[class*="mlpp"],body[class*="ml-popup-pro"],body[class*="mlpp"],body[class*="ml-popup-pro"] #wpwrap{background:#1F1F1F}
-body[class*="mlpp"],body[class*="ml-popup-pro"] #wpfooter,body[class*="mlpp"],body[class*="ml-popup-pro"] #wpfooter a{color:#B0B0B0}
+body[class*="mlpp"],body[class*="ml-popup-pro"],body[class*="mlpp"] #wpwrap,body[class*="ml-popup-pro"] #wpwrap{background:#1F1F1F}
+body[class*="mlpp"] #wpfooter,body[class*="ml-popup-pro"] #wpfooter,body[class*="mlpp"] #wpfooter a,body[class*="ml-popup-pro"] #wpfooter a{color:#B0B0B0}
 .mlpp-admin-wrap{color:#F2F2F2}
 .mlpp-admin-wrap h1,.mlpp-admin-wrap h2,.mlpp-admin-wrap h3,.mlpp-admin-wrap h4{color:#FFFFFF}
 .mlpp-admin-wrap p,.mlpp-admin-wrap li,.mlpp-admin-wrap label,.mlpp-admin-wrap td,.mlpp-admin-wrap th,.mlpp-admin-wrap dt,.mlpp-admin-wrap dd{color:#F2F2F2}
@@ -507,7 +507,7 @@ body[class*="mlpp"],body[class*="ml-popup-pro"] #wpfooter,body[class*="mlpp"],bo
 .mlpp-admin-wrap .widefat{background:#2D2D2D;border-color:#3A3A3A}
 .mlpp-admin-wrap .widefat thead th,.mlpp-admin-wrap .widefat thead td{border-color:#3A3A3A;color:#FFFFFF}
 .mlpp-admin-wrap .widefat.striped>tbody>:nth-child(odd),.mlpp-admin-wrap .striped>tbody>:nth-child(odd){background:#1F1F1F}
-body[class*="mlpp"],body[class*="ml-popup-pro"] .notice{background:#2D2D2D;border-color:#E8711A;color:#FFFFFF}
+body[class*="mlpp"] .notice,body[class*="ml-popup-pro"] .notice{background:#2D2D2D;border-color:#E8711A;color:#FFFFFF}
 .ml-marca{display:flex;align-items:center;gap:18px}
 .ml-marca img{display:block;width:56px;height:56px;object-fit:contain;flex:0 0 56px}
 .ml-marca-texto{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -515,3 +515,9 @@ body[class*="mlpp"],body[class*="ml-popup-pro"] .notice{background:#2D2D2D;borde
 .ml-marca-sub{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;line-height:15px;color:#B0B0B0}
 .mlpp-admin-wrap .mlpp-hero-brand{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .mlpp-admin-wrap .mlpp-hero-copy h1{margin:0;font-size:18px;line-height:24px;color:#FFFFFF}
+body[class*="mlpp"] .notice p,body[class*="ml-popup-pro"] .notice p{color:#FFFFFF}
+body[class*="mlpp"] .notice a,body[class*="ml-popup-pro"] .notice a{color:#E8711A}
+.mlpp-admin-wrap a.mlpp-admin-nav-link.is-active,.mlpp-admin-wrap a.mlpp-btn{color:#1F1F1F !important}
+.mlpp-admin-wrap a.mlpp-btn-secondary,.mlpp-admin-wrap button.mlpp-btn-secondary{color:#FFFFFF !important;border-color:#3A3A3A;background:#1F1F1F}
+.mlpp-admin-wrap .button:not(.button-primary){color:#FFFFFF !important;border-color:#3A3A3A;background:#1F1F1F}
+.mlpp-admin-wrap .button:not(.button-primary):hover{border-color:#E8711A;background:#2D2D2D}
