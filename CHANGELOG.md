@@ -2,6 +2,10 @@
 
 Todas as mudanças notáveis neste projeto estão documentadas aqui. O formato segue o [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), e o projeto tenta seguir [Semantic Versioning](https://semver.org/).
 
+## 1.7.1
+
+- Corrigido: texto das listas suspensas do painel legível (campo fechado e opções).
+
 ## 1.7.0
 
 - Contagem funciona em site com cache (sem nonce de visitante, com limite por endereço).

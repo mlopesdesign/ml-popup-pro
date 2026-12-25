@@ -4,7 +4,7 @@ Tags: popup, modal, lead capture, marketing, campaign
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPL2+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,9 @@ Ativação:
 3. Acesse ML Popup Pro no menu lateral
 
 == Changelog ==
+
+= 1.7.1 =
+* Corrigido: texto das listas suspensas do painel legível (campo fechado e opções).
 
 = 1.7.0 =
 * Visualizações e cliques voltam a ser contados em sites com cache.

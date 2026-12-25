@@ -521,3 +521,8 @@ body[class*="mlpp"] .notice a,body[class*="ml-popup-pro"] .notice a{color:#E8711
 .mlpp-admin-wrap a.mlpp-btn-secondary,.mlpp-admin-wrap button.mlpp-btn-secondary{color:#FFFFFF !important;border-color:#3A3A3A;background:#1F1F1F}
 .mlpp-admin-wrap .button:not(.button-primary){color:#FFFFFF !important;border-color:#3A3A3A;background:#1F1F1F}
 .mlpp-admin-wrap .button:not(.button-primary):hover{border-color:#E8711A;background:#2D2D2D}
+
+/* 1.7.1: listas suspensas legíveis (o WP pintava o texto escuro e as opções ficavam sem cor) */
+.mlpp-admin-wrap select,.mlpp-admin-wrap select:hover,.mlpp-admin-wrap select:focus,.mlpp-admin-wrap select:active,.mlpp-admin-wrap select:disabled{color-scheme:dark;background-color:#2D2D2D!important;color:#FFFFFF!important}
+.mlpp-admin-wrap select option,.mlpp-admin-wrap select optgroup{background-color:#2D2D2D;color:#FFFFFF}
+.mlpp-admin-wrap select option:checked,.mlpp-admin-wrap select option:hover,.mlpp-admin-wrap select option:focus{background-color:#E8711A;color:#FFFFFF}
