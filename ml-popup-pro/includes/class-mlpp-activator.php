@@ -238,6 +238,7 @@ final class MLPP_Activator {
 			'consent_mode'             => 'off',
 			'allow_multiple_popups'    => '0',
 			'disable_analytics'        => '0',
+			'retention_months'         => 24,
 			'delete_data_on_uninstall' => '0',
 		];
 	}

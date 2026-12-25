@@ -5,14 +5,14 @@ final class MLPP_Security {
 
 	public static function check_admin(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized.', 'ml-popup-pro' ) );
+			wp_die( esc_html__( 'Você não tem permissão para fazer isso.', 'ml-popup-pro' ) );
 		}
 	}
 
 	public static function verify_nonce( string $action ): void {
 		if ( ! isset( $_REQUEST['_wpnonce'] ) ||
 			! wp_verify_nonce( sanitize_key( wp_unslash( (string) $_REQUEST['_wpnonce'] ) ), $action ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'ml-popup-pro' ) );
+			wp_die( esc_html__( 'A verificação de segurança falhou. Recarregue a página e tente de novo.', 'ml-popup-pro' ) );
 		}
 	}
 
@@ -189,6 +189,10 @@ final class MLPP_Security {
 			'consent_mode'             => self::sanitize_choice( $raw['consent_mode'] ?? 'off', [ 'off','wait','functional' ] ),
 			'allow_multiple_popups'    => ( $raw['allow_multiple_popups'] ?? '0' ) === '1' ? '1' : '0',
 			'disable_analytics'        => ( $raw['disable_analytics'] ?? '0' ) === '1' ? '1' : '0',
+			// Sem estas duas linhas o webhook digitado na tela se perdia ao salvar.
+			'webhook_url'              => esc_url_raw( (string) ( $raw['webhook_url'] ?? '' ) ),
+			'webhook_enabled'          => ( $raw['webhook_enabled'] ?? '0' ) === '1' ? '1' : '0',
+			'retention_months'         => min( 120, absint( $raw['retention_months'] ?? 24 ) ),
 			'delete_data_on_uninstall' => ( $raw['delete_data_on_uninstall'] ?? '0' ) === '1' ? '1' : '0',
 		];
 	}

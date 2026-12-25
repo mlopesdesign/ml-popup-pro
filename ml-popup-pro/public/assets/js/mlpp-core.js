@@ -7,7 +7,6 @@
   var popups   = mlppData.popups   || [];
   var settings = mlppData.settings || {};
   var ajaxUrl  = mlppData.ajaxUrl  || '';
-  var nonce    = mlppData.nonce    || '';
 
   var globalMethod  = settings.storage_method  || 'cookie';
   var globalExpDays = parseInt(settings.expiration_days, 10) || 30;
@@ -197,7 +196,6 @@
     if (!ajaxUrl) return;
     var fd = new FormData();
     fd.append('action', 'mlpp_event');
-    fd.append('nonce', nonce);
     fd.append('popup_id', popupId);
     fd.append('event_type', eventType);
     fd.append('variant_label', variantLabel || '');

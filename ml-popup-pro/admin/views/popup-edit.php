@@ -41,9 +41,8 @@ $image_id  = (int) mlppe_v( $popup, 'image_attachment_id', 0 );
 <!-- HERO -->
 <section class="mlpp-hero">
 	<div class="mlpp-hero-brand">
-		<div class="mlpp-hero-mark"><img src="<?php echo esc_url( MLPP_PLUGIN_URL . 'admin/assets/logo.png' ); ?>" alt="ML Lopes Design" width="72" height="72" style="width:72px!important;height:72px!important;max-width:72px!important;max-height:72px!important;object-fit:contain!important;display:block!important;"></div>
+		<div class="ml-marca"><img src="<?php echo esc_url( MLPP_PLUGIN_URL . 'assets/images/logo-ml.svg' ); ?>" alt="ML Lopes Design" width="56" height="56"><div class="ml-marca-texto"><div class="ml-marca-nome">ML Popup Pro</div><span class="ml-marca-sub">Gerenciador de Pop-ups</span></div></div>
 		<div class="mlpp-hero-copy">
-			<span class="mlpp-hero-eyebrow">ML Popup Pro › <?php echo $is_new ? 'Novo Popup' : 'Editar Popup'; ?></span>
 			<h1><?php echo $is_new ? 'Criar Novo Popup' : esc_html( mlppe_v( $popup, 'name', 'Editar Popup' ) ); ?></h1>
 			<p class="mlpp-hero-intro">Configure conteúdo, design, imagem, gatilhos, regras e armazenamento.</p>
 		</div>
@@ -93,7 +92,7 @@ $image_id  = (int) mlppe_v( $popup, 'image_attachment_id', 0 );
 
 			<div class="mlpp-grid-2">
 				<div class="mlpp-field">
-					<label>Nome interno <span style="color:#d92d20">*</span></label>
+					<label>Nome interno <span style="color:#E8711A">*</span></label>
 					<input type="text" name="mlpp_popup[name]" value="<?php echo esc_attr( mlppe_v( $popup, 'name' ) ); ?>" required placeholder="Ex: Popup Newsletter Junho">
 					<p class="description">Usado apenas no admin, não aparece no site.</p>
 				</div>
@@ -236,10 +235,10 @@ $image_id  = (int) mlppe_v( $popup, 'image_attachment_id', 0 );
 			<div class="mlpp-card-head"><div><h2>Design</h2><p>Cores, dimensões, animações e layout.</p></div></div>
 
 			<!-- LIVE PREVIEW -->
-			<div id="mlpp-live-preview" style="max-width:420px;margin:0 auto 20px;padding:24px;border-radius:16px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.15);text-align:left;border:1px solid #e2e8f0;transition:all .2s">
+			<div id="mlpp-live-preview" style="max-width:420px;margin:0 auto 20px;padding:24px;border-radius:16px;background:#2D2D2D;box-shadow:none;text-align:left;border:1px solid #3A3A3A;transition:all .2s">
 				<p class="mlpp-pv-title" style="font-size:18px;font-weight:800;margin:0 0 6px">Título do popup</p>
 				<p class="mlpp-pv-sub" style="font-size:13px;margin:0 0 14px;opacity:.7"></p>
-				<button class="mlpp-pv-btn" type="button" style="padding:10px 20px;border:none;border-radius:999px;color:#fff;font-weight:700;font-size:13px;cursor:default">Botão</button>
+				<button class="mlpp-pv-btn" type="button" style="padding:10px 20px;border:none;border-radius:999px;color:#FFFFFF;font-weight:700;font-size:13px;cursor:default">Botão</button>
 			</div>
 
 			<div class="mlpp-grid-2">
@@ -393,7 +392,7 @@ $image_id  = (int) mlppe_v( $popup, 'image_attachment_id', 0 );
 			</div>
 
 			<div class="mlpp-divider"></div>
-			<p class="mlpp-section-title">🆔 A/B Testing <span class="mlpp-chip" style="background:#fef3c7;color:#92400e;font-size:10px;margin-left:4px">Pro</span></p>
+			<p class="mlpp-section-title">🆔 A/B Testing <span class="mlpp-chip" style="background:#2D2D2D;color:#E8711A;font-size:10px;margin-left:4px">Pro</span></p>
 			<div class="mlpp-grid-2">
 				<div class="mlpp-field">
 					<label>Grupo de variante (mesmo número = mesmo teste)</label>

@@ -52,7 +52,7 @@ final class MLPP_Test_Hub {
 
 	/** Faz o cliente conferir os tokens com a chave dos testes. Devolve a chave anterior. */
 	public static function use_test_key(): string {
-		$prop = new ReflectionProperty( ML_License_Client_V2::class, 'public_key' );
+		$prop = new ReflectionProperty( ML_Comum_Licenca::class, 'public_key' );
 		$prop->setAccessible( true );
 		$client   = MLPP_License::client();
 		$previous = (string) $prop->getValue( $client );
@@ -61,7 +61,7 @@ final class MLPP_Test_Hub {
 	}
 
 	public static function restore_key( string $key ): void {
-		$prop = new ReflectionProperty( ML_License_Client_V2::class, 'public_key' );
+		$prop = new ReflectionProperty( ML_Comum_Licenca::class, 'public_key' );
 		$prop->setAccessible( true );
 		$prop->setValue( MLPP_License::client(), $key );
 	}

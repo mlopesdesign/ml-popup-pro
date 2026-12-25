@@ -64,7 +64,7 @@ final class MLPP_Admin {
 		add_submenu_page( 'ml-popup-pro', 'Analytics',        'Analytics',        'manage_options', 'mlpp-analytics',    [ $this, 'page_analytics' ] );
 		add_submenu_page( 'ml-popup-pro', 'Configurações',    'Configurações',    'manage_options', 'mlpp-settings',     [ $this, 'page_settings' ] );
 		add_submenu_page( 'ml-popup-pro', 'Histórico',        '📜 Histórico',     'manage_options', 'mlpp-audit',        [ $this, 'page_audit' ] );
-		add_submenu_page( null,           'Editar Popup',     'Editar Popup',     'manage_options', 'mlpp-popup-edit',   [ $this, 'page_popup_edit' ] );
+		add_submenu_page( '',             'Editar Popup',     'Editar Popup',     'manage_options', 'mlpp-popup-edit',   [ $this, 'page_popup_edit' ] );
 	}
 
 	public function page_audit(): void {
@@ -267,7 +267,9 @@ final class MLPP_Admin {
 	public function page_settings(): void {
 		MLPP_Security::check_admin();
 		$settings       = get_option( 'mlpp_settings', [] );
-		$brand          = get_option( 'mlpp_brand', [] );
+		$brand          = (array) get_option( 'mlpp_brand', [] );
+		// Cores antigas de fábrica gravadas no banco não contam como escolha do usuário.
+		$brand          = array_diff( $brand, [ '#155e6f', '#114b5a', '#102a43' ] );
 		$updater        = new MLPP_Updater();
 		$updater_status = $updater->get_status();
 		$license        = MLPP_License::summary();
@@ -282,9 +284,9 @@ final class MLPP_Admin {
 		MLPP_Security::verify_nonce( 'mlpp_save_brand' );
 		$raw   = isset( $_POST['mlpp_brand'] ) ? wp_unslash( (array) $_POST['mlpp_brand'] ) : [];
 		$clean = [
-			'ml_brand'      => sanitize_hex_color( (string) ( $raw['ml_brand']      ?? '#155e6f' ) ) ?: '#155e6f',
-			'ml_brand_dark' => sanitize_hex_color( (string) ( $raw['ml_brand_dark'] ?? '#114b5a' ) ) ?: '#114b5a',
-			'ml_ink'        => sanitize_hex_color( (string) ( $raw['ml_ink']        ?? '#102a43' ) ) ?: '#102a43',
+			'ml_brand'      => sanitize_hex_color( (string) ( $raw['ml_brand']      ?? '#E8711A' ) ) ?: '#E8711A',
+			'ml_brand_dark' => sanitize_hex_color( (string) ( $raw['ml_brand_dark'] ?? '#E8711A' ) ) ?: '#E8711A',
+			'ml_ink'        => sanitize_hex_color( (string) ( $raw['ml_ink']        ?? '#FFFFFF' ) ) ?: '#FFFFFF',
 		];
 		update_option( 'mlpp_brand', $clean, false );
 		$this->redirect_with_toast(

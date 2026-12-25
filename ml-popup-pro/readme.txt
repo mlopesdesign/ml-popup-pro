@@ -2,9 +2,9 @@
 Contributors: mlopesdesign
 Tags: popup, modal, lead capture, marketing, campaign
 Requires at least: 6.0
-Tested up to: 6.7
+Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.6.0
+Stable tag: 1.7.0
 License: GPL2+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,13 @@ Ativação:
 3. Acesse ML Popup Pro no menu lateral
 
 == Changelog ==
+
+= 1.7.0 =
+* Visualizações e cliques voltam a ser contados em sites com cache.
+* Estatísticas antigas são apagadas sozinhas depois de 24 meses (prazo ajustável em Configurações, inclusive "nunca").
+* Painel com a identidade ML Lopes Design (logo em duas linhas e paleta oficial).
+* Licença e atualização pelas peças comuns dos plugins ML.
+* Mensagens de erro em português e fim do aviso de função obsoleta no PHP 8.1.
 
 = 1.6.0 =
 * Licença pelo site tools.mlopesdesign.com.br (ML License Hub). O servidor antigo license.mlopesdesign.com.br não é mais consultado.

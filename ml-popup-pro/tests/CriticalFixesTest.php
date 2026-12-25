@@ -156,63 +156,21 @@ final class CriticalFixesTest extends TestCase {
 		remove_filter( 'mlpp_event_rate_limit_window' );
 	}
 
-	// ─── Claim 3 — Updater must never accept the source archive ────
+	// ─── Atualizador comum: só o ZIP da própria versão ─────────────
 
-	public function test_updater_candidate_urls_do_not_include_zipball(): void {
-		$ref = new ReflectionClass( 'MLPP_Updater' );
-		$method = $ref->getMethod( 'candidate_zip_urls' );
-		$method->setAccessible( true );
-		$release = [
-			'zip_url'     => 'https://github.com/mlopesdesign/ml-popup-pro/releases/download/v1.5.3/ml-popup-pro-v1.5.3.zip',
-			'release_url' => 'https://github.com/mlopesdesign/ml-popup-pro/releases/tag/v1.5.3',
-		];
-		$urls = $method->invoke( new MLPP_Updater(), $release );
-		$this->assertSame( [ 'https://github.com/mlopesdesign/ml-popup-pro/releases/download/v1.5.3/ml-popup-pro-v1.5.3.zip' ], $urls );
-		foreach ( $urls as $u ) {
-			$this->assertStringNotContainsString( '/archive/refs/tags/', (string) $u, 'Updater would fall back to a GitHub source archive (zipball).' );
+	public function test_updater_accepts_only_official_asset_of_the_same_version(): void {
+		$ref = new ReflectionClass( 'ML_Comum_Atualizador' );
+		$u   = $ref->newInstanceWithoutConstructor();
+		foreach ( [ 'slug' => 'ml-popup-pro', 'dono' => 'mlopesdesign', 'repo' => 'ml-popup-pro-releases' ] as $k => $v ) {
+			$p = $ref->getProperty( $k );
+			$p->setAccessible( true );
+			$p->setValue( $u, $v );
 		}
-	}
-
-	public function test_updater_candidate_urls_allow_only_official_asset(): void {
-		$ref = new ReflectionClass( 'MLPP_Updater' );
-		$method = $ref->getMethod( 'candidate_zip_urls' );
-		$method->setAccessible( true );
-
-		// Empty release → empty candidate list. No fallback to whatever.
-		$this->assertSame( [], $method->invoke( new MLPP_Updater(), [] ) );
-
-		// Release with only zipball_url key (legacy shape) → empty. The
-		// zipball fallback is gone.
-		$legacy = [ 'zipball_url' => 'https://github.com/mlopesdesign/ml-popup-pro/archive/refs/tags/v1.5.3.zip' ];
-		$this->assertSame( [], $method->invoke( new MLPP_Updater(), $legacy ) );
-
-		// Mirrors come from a filter; they pass through and get esc_url_raw'd.
-		$release = [ 'zip_url' => 'https://github.com/mlopesdesign/ml-popup-pro/releases/download/v1.5.4/ml-popup-pro-v1.5.4.zip' ];
-		add_filter( 'mlpp_zip_url_mirrors', function () {
-			return [ 'https://mirror.example.com/ml-popup-pro-v1.5.4.zip?token=abc' ];
-		} );
-		$urls = $method->invoke( new MLPP_Updater(), $release );
-		// Clean up the filter so it doesn't leak into the next test.
-		remove_filter( 'mlpp_zip_url_mirrors' );
-		$this->assertContains( $urls[0], $urls ); // primary
-		$this->assertContains( 'https://mirror.example.com/ml-popup-pro-v1.5.4.zip?token=abc', $urls );
-	}
-
-	// ─── 1.5.7 — só o ZIP da própria versão ────────────────────────
-
-	public function test_find_zip_asset_accepts_only_same_version(): void {
-		$ref    = new ReflectionClass( 'MLPP_Updater' );
-		$method = $ref->getMethod( 'find_zip_asset' );
-		$method->setAccessible( true );
-		$u = new MLPP_Updater();
-
-		$other = [ 'assets' => [ [ 'name' => 'ml-popup-pro-v1.5.6.zip', 'browser_download_url' => 'https://x/old.zip' ] ] ];
-		$this->assertSame( '', $method->invoke( $u, $other, '1.5.7' ), 'Nao pode aceitar ZIP de outra versao.' );
-
-		$ok = [ 'assets' => [
-			[ 'name' => 'source.zip', 'browser_download_url' => 'https://x/source.zip' ],
-			[ 'name' => 'ml-popup-pro-v1.5.7.zip', 'browser_download_url' => 'https://x/ok.zip' ],
-		] ];
-		$this->assertSame( 'https://x/ok.zip', $method->invoke( $u, $ok, '1.5.7' ) );
+		$names = $ref->getMethod( 'nomes' );
+		$names->setAccessible( true );
+		$this->assertSame( [ 'ml-popup-pro-v1.7.0.zip', 'ml-popup-pro-1.7.0.zip' ], $names->invoke( $u, '1.7.0' ) );
+		$url = $ref->getMethod( 'url_zip' );
+		$url->setAccessible( true );
+		$this->assertStringNotContainsString( '/archive/refs/tags/', $url->invoke( $u, 'v1.7.0', 'ml-popup-pro-v1.7.0.zip' ) );
 	}
 }

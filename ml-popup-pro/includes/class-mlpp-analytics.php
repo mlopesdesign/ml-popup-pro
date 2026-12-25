@@ -191,7 +191,8 @@ final class MLPP_Analytics {
 		// it expected JSON, silently dropping events).
 		$buf = ob_start();
 		try {
-			check_ajax_referer( 'mlpp_frontend_nonce', 'nonce' );
+			// Sem nonce de visitante: em página guardada em cache o código vencia e a contagem
+			// parava em silêncio. A proteção é o limite por visitante e a conferência do popup.
 			$popup_id   = absint( $_POST['popup_id'] ?? 0 );
 			$event_type = sanitize_key( $_POST['event_type'] ?? '' );
 			$page_url   = esc_url_raw( wp_unslash( $_POST['page_url'] ?? '' ) );
@@ -208,6 +209,10 @@ final class MLPP_Analytics {
 			$window = (int) apply_filters( 'mlpp_event_rate_limit_window', 5 );
 			if ( $window > 0 && $this->is_rate_limited( $popup_id, $event_type, $window ) ) {
 				$this->flush_and_die( false, 'rate_limited' );
+			}
+
+			if ( $this->ip_over_cap() || ! $this->popup_exists( $popup_id ) ) {
+				$this->flush_and_die( false, 'rejected' );
 			}
 
 			$this->record( $popup_id, $event_type, $page_url, $device, (string) ( $_POST['variant_label'] ?? '' ) );
@@ -252,6 +257,43 @@ final class MLPP_Analytics {
 		}
 		set_site_transient( $key, 1, $window );
 		return false;
+	}
+
+	/** Teto por endereço (todos os popups somados), por minuto. */
+	private function ip_over_cap(): bool {
+		$ip  = $this->client_ip();
+		$cap = (int) apply_filters( 'mlpp_event_ip_cap_per_minute', 120 );
+		if ( '' === $ip || $cap < 1 ) {
+			return false;
+		}
+		$key = 'mlpp_ip_' . md5( $ip . '|' . (int) floor( time() / MINUTE_IN_SECONDS ) );
+		$n   = (int) get_site_transient( $key );
+		if ( $n >= $cap ) {
+			return true;
+		}
+		set_site_transient( $key, $n + 1, 2 * MINUTE_IN_SECONDS );
+		return false;
+	}
+
+	private function popup_exists( int $popup_id ): bool {
+		global $wpdb;
+		$t = $wpdb->prefix . 'mlpp_popups';
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$t} WHERE id = %d", $popup_id ) );
+	}
+
+	/** Apaga eventos mais antigos que o prazo escolhido nas configurações (0 = nunca). */
+	public function cleanup_old_events(): void {
+		global $wpdb;
+		$settings = get_option( 'mlpp_settings', [] );
+		$months   = (int) ( $settings['retention_months'] ?? 24 );
+		if ( $months < 1 ) {
+			return;
+		}
+		$before = gmdate( 'Y-m-d H:i:s', current_time( 'timestamp' ) - $months * 30 * DAY_IN_SECONDS );
+		$t      = $this->table();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$t} WHERE created_at < %s LIMIT 20000", $before ) );
 	}
 
 	/**

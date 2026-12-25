@@ -2,6 +2,14 @@
 
 Todas as mudanças notáveis neste projeto estão documentadas aqui. O formato segue o [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), e o projeto tenta seguir [Semantic Versioning](https://semver.org/).
 
+## 1.7.0
+
+- Contagem funciona em site com cache (sem nonce de visitante, com limite por endereço).
+- Limpeza diária de estatísticas com mais de 24 meses (ajustável).
+- Logo em duas linhas e paleta oficial no painel.
+- ml-comum para licença e atualização.
+- Mensagens em português; página escondida sem `null`.
+
 ## [1.6.0] — Licença pelo ML License Hub (tools.mlopesdesign.com.br)
 
 ### Alterado

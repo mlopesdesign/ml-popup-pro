@@ -111,7 +111,8 @@ final class LicenseTest extends TestCase {
 	}
 
 	public function test_expired_token_locks(): void {
-		MLPP_Test_Hub::store( 'trial', [ 'exp' => time() - 60 ] );
+		// Atualizado na 1.7.0 (ml-comum): só trava com a prova E o prazo vencidos.
+		MLPP_Test_Hub::store( 'trial', [ 'exp' => time() - 60, 'expires_at' => gmdate( 'Y-m-d H:i:s', time() - 60 ) ] );
 		$this->assertFalse( MLPP_License::is_premium() );
 	}
 

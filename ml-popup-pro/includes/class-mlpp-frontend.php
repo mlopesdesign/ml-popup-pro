@@ -31,7 +31,6 @@ final class MLPP_Frontend {
 		wp_enqueue_script( 'mlpp-core',  MLPP_PLUGIN_URL . 'public/assets/js/mlpp-core.js',   [], MLPP_VERSION, true );
 		wp_localize_script( 'mlpp-core', 'mlppData', [
 			'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
-			'nonce'    => wp_create_nonce( 'mlpp_frontend_nonce' ),
 			'popups'   => $this->prepare_frontend_popups( $eligible ),
 			'settings' => $this->get_frontend_settings(),
 		] );

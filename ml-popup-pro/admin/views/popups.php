@@ -17,9 +17,8 @@ $type_labels = [
 
 	<section class="mlpp-hero">
 		<div class="mlpp-hero-brand">
-			<div class="mlpp-hero-mark"><img src="<?php echo esc_url( MLPP_PLUGIN_URL . 'admin/assets/logo.png' ); ?>" alt="ML Lopes Design" width="72" height="72" style="width:72px!important;height:72px!important;max-width:72px!important;max-height:72px!important;object-fit:contain!important;display:block!important;"></div>
+			<div class="ml-marca"><img src="<?php echo esc_url( MLPP_PLUGIN_URL . 'assets/images/logo-ml.svg' ); ?>" alt="ML Lopes Design" width="56" height="56"><div class="ml-marca-texto"><div class="ml-marca-nome">ML Popup Pro</div><span class="ml-marca-sub">Gerenciador de Pop-ups</span></div></div>
 			<div class="mlpp-hero-copy">
-				<span class="mlpp-hero-eyebrow">ML Popup Pro · Popups</span>
 				<h1>Todos os Popups</h1>
 				<p class="mlpp-hero-intro">Gerencie, edite e controle todos os seus popups cadastrados.</p>
 			</div>
@@ -48,9 +47,9 @@ $type_labels = [
 				<tbody>
 				<?php foreach ( $popups as $p ) :
 					$status_label = [
-						'active' => '<span class="mlpp-chip" style="background:#d1fae5;color:#065f46;">Ativo</span>',
-						'paused' => '<span class="mlpp-chip" style="background:#fef9c3;color:#854d0e;">Pausado</span>',
-						'draft'  => '<span class="mlpp-chip" style="background:#f1f5f9;color:#475569;">Rascunho</span>',
+						'active' => '<span class="mlpp-chip" style="background:#1F1F1F;color:#E8711A;">Ativo</span>',
+						'paused' => '<span class="mlpp-chip" style="background:#2D2D2D;color:#E8711A;">Pausado</span>',
+						'draft'  => '<span class="mlpp-chip" style="background:#2D2D2D;color:#B0B0B0;">Rascunho</span>',
 					][ $p['status'] ] ?? esc_html( $p['status'] );
 				?>
 					<tr>
@@ -66,7 +65,7 @@ $type_labels = [
 								<?php wp_nonce_field( 'mlpp_delete_popup' ); ?>
 								<input type="hidden" name="action" value="mlpp_delete_popup">
 								<input type="hidden" name="popup_id" value="<?php echo esc_attr( $p['id'] ); ?>">
-								<button type="submit" class="button" style="color:#d92d20;border-color:#d92d20;">Excluir</button>
+								<button type="submit" class="button" style="color:#E8711A;border-color:#E8711A;">Excluir</button>
 							</form>
 						</td>
 					</tr>

@@ -32,9 +32,9 @@ $mlpp_panel = static function ( string $tab ) use ( $mlpp_active_tab ): string {
 };
 /** @var array $license Resumo vindo de MLPP_License::summary(). */
 $mlpp_lic_chip = [
-	'full'  => 'background:#d1fae5;color:#065f46',
-	'trial' => 'background:#dbeafe;color:#1e40af',
-	'free'  => 'background:#fef3c7;color:#92400e',
+	'full'  => 'background:#1F1F1F;color:#E8711A',
+	'trial' => 'background:#1F1F1F;color:#E8711A',
+	'free'  => 'background:#2D2D2D;color:#E8711A',
 ];
 $mlpp_lic_style = $mlpp_lic_chip[ $license['tone'] ] ?? $mlpp_lic_chip['free'];
 ?>
@@ -44,9 +44,8 @@ $mlpp_lic_style = $mlpp_lic_chip[ $license['tone'] ] ?? $mlpp_lic_chip['free'];
 
 	<section class="mlpp-hero">
 		<div class="mlpp-hero-brand">
-			<div class="mlpp-hero-mark"><img src="<?php echo esc_url( MLPP_PLUGIN_URL . 'admin/assets/logo.png' ); ?>" alt="ML Lopes Design" width="72" height="72" style="width:72px!important;height:72px!important;max-width:72px!important;max-height:72px!important;object-fit:contain!important;display:block!important;"></div>
+			<div class="ml-marca"><img src="<?php echo esc_url( MLPP_PLUGIN_URL . 'assets/images/logo-ml.svg' ); ?>" alt="ML Lopes Design" width="56" height="56"><div class="ml-marca-texto"><div class="ml-marca-nome">ML Popup Pro</div><span class="ml-marca-sub">Gerenciador de Pop-ups</span></div></div>
 			<div class="mlpp-hero-copy">
-				<span class="mlpp-hero-eyebrow"><?php echo esc_html__( 'ML Popup Pro · Configurações', 'ml-popup-pro' ); ?></span>
 				<h1><?php echo esc_html__( 'Configurações', 'ml-popup-pro' ); ?></h1>
 				<p class="mlpp-hero-intro"><?php echo esc_html__( 'Configurações globais do plugin, armazenamento, consentimento, import e export.', 'ml-popup-pro' ); ?></p>
 			</div>
@@ -63,9 +62,9 @@ $mlpp_lic_style = $mlpp_lic_chip[ $license['tone'] ] ?? $mlpp_lic_chip['free'];
 
 	<style>
 	:root{
-		--ml-brand: <?php echo esc_html( $brand['ml_brand'] ?? '#155e6f' ); ?>;
-		--ml-brand-dark: <?php echo esc_html( $brand['ml_brand_dark'] ?? '#114b5a' ); ?>;
-		--ml-ink: <?php echo esc_html( $brand['ml_ink'] ?? '#102a43' ); ?>;
+		--ml-brand: <?php echo esc_html( $brand['ml_brand'] ?? '#E8711A' ); ?>;
+		--ml-brand-dark: <?php echo esc_html( $brand['ml_brand_dark'] ?? '#E8711A' ); ?>;
+		--ml-ink: <?php echo esc_html( $brand['ml_ink'] ?? '#FFFFFF' ); ?>;
 	}
 	</style>
 
@@ -95,6 +94,11 @@ $mlpp_lic_style = $mlpp_lic_chip[ $license['tone'] ] ?? $mlpp_lic_chip['free'];
 					</div>
 <div class="mlpp-field"><label><input type="checkbox" name="mlpp_settings[allow_multiple_popups]" value="1" <?php echo mlpp_schk( $settings, 'allow_multiple_popups' ); ?>> Permitir múltiplos popups por página</label></div>
 				<div class="mlpp-field"><label><input type="checkbox" name="mlpp_settings[disable_analytics]" value="1" <?php echo mlpp_schk( $settings, 'disable_analytics' ); ?>> Desativar analytics local</label></div>
+				<div class="mlpp-field"><label for="mlpp-retention">Guardar estatísticas por</label><select id="mlpp-retention" name="mlpp_settings[retention_months]">
+					<?php foreach ( [ 6 => '6 meses', 12 => '12 meses', 24 => '24 meses', 60 => '5 anos', 0 => 'Sempre (nunca apagar)' ] as $meses => $rotulo ) : ?>
+						<option value="<?php echo (int) $meses; ?>" <?php selected( (int) ( $settings['retention_months'] ?? 24 ), $meses ); ?>><?php echo esc_html( $rotulo ); ?></option>
+					<?php endforeach; ?>
+				</select></div>
 				<div class="mlpp-field"><label><input type="checkbox" name="mlpp_settings[delete_data_on_uninstall]" value="1" <?php echo mlpp_schk( $settings, 'delete_data_on_uninstall' ); ?>> Apagar dados ao desinstalar</label></div>
 			</div>
 
@@ -168,11 +172,11 @@ $mlpp_lic_style = $mlpp_lic_chip[ $license['tone'] ] ?? $mlpp_lic_chip['free'];
 				<div class="mlpp-grid-2" style="margin-bottom:16px">
 					<div class="mlpp-field">
 						<label>Versão instalada</label>
-						<div style="padding:10px 12px;border:1px solid var(--ml-line);border-radius:10px;font-size:14px;font-weight:700;color:var(--ml-ink);background:#fafcfd"><?php echo $installed; ?></div>
+						<div style="padding:10px 12px;border:1px solid var(--ml-line);border-radius:10px;font-size:14px;font-weight:700;color:var(--ml-ink);background:#2D2D2D"><?php echo $installed; ?></div>
 					</div>
 					<div class="mlpp-field">
 						<label>Última versão GitHub</label>
-						<div style="padding:10px 12px;border:1px solid var(--ml-line);border-radius:10px;font-size:14px;font-weight:700;color:var(--ml-ink);background:#fafcfd">
+						<div style="padding:10px 12px;border:1px solid var(--ml-line);border-radius:10px;font-size:14px;font-weight:700;color:var(--ml-ink);background:#2D2D2D">
 							<?php echo $remote ?: '—'; ?>
 							<?php if ( $release_url ) : ?><a href="<?php echo $release_url; ?>" target="_blank" rel="noopener" style="margin-left:8px;font-size:12px">Ver release →</a><?php endif; ?>
 						</div>
@@ -254,15 +258,15 @@ $mlpp_lic_style = $mlpp_lic_chip[ $license['tone'] ] ?? $mlpp_lic_chip['free'];
 				<div class="mlpp-grid-3">
 					<div class="mlpp-field">
 						<label>Cor primária (brand)</label>
-						<input type="text" class="mlpp-color-picker" name="mlpp_brand[ml_brand]" value="<?php echo esc_attr( $brand['ml_brand'] ?? '#155e6f' ); ?>">
+						<input type="text" class="mlpp-color-picker" name="mlpp_brand[ml_brand]" value="<?php echo esc_attr( $brand['ml_brand'] ?? '#E8711A' ); ?>">
 					</div>
 					<div class="mlpp-field">
 						<label>Cor primária (escura)</label>
-						<input type="text" class="mlpp-color-picker" name="mlpp_brand[ml_brand_dark]" value="<?php echo esc_attr( $brand['ml_brand_dark'] ?? '#114b5a' ); ?>">
+						<input type="text" class="mlpp-color-picker" name="mlpp_brand[ml_brand_dark]" value="<?php echo esc_attr( $brand['ml_brand_dark'] ?? '#E8711A' ); ?>">
 					</div>
 					<div class="mlpp-field">
 						<label>Cor de texto (ink)</label>
-						<input type="text" class="mlpp-color-picker" name="mlpp_brand[ml_ink]" value="<?php echo esc_attr( $brand['ml_ink'] ?? '#102a43' ); ?>">
+						<input type="text" class="mlpp-color-picker" name="mlpp_brand[ml_ink]" value="<?php echo esc_attr( $brand['ml_ink'] ?? '#FFFFFF' ); ?>">
 					</div>
 				</div>
 				<p class="description">Esses valores viram CSS variables (<code>:root { --ml-brand: … }</code>) no cabeçalho das telas do plugin e persistem até você trocar novamente.</p>

@@ -36,9 +36,8 @@ $device_labels = [
 
 	<section class="mlpp-hero">
 		<div class="mlpp-hero-brand">
-			<div class="mlpp-hero-mark"><img src="<?php echo esc_url( MLPP_PLUGIN_URL . 'admin/assets/logo.png' ); ?>" alt="ML Lopes Design" width="72" height="72" style="width:72px!important;height:72px!important;max-width:72px!important;max-height:72px!important;object-fit:contain!important;display:block!important;"></div>
+			<div class="ml-marca"><img src="<?php echo esc_url( MLPP_PLUGIN_URL . 'assets/images/logo-ml.svg' ); ?>" alt="ML Lopes Design" width="56" height="56"><div class="ml-marca-texto"><div class="ml-marca-nome">ML Popup Pro</div><span class="ml-marca-sub">Gerenciador de Pop-ups</span></div></div>
 			<div class="mlpp-hero-copy">
-				<span class="mlpp-hero-eyebrow">ML Popup Pro · Analytics</span>
 				<h1>Analytics</h1>
 				<p class="mlpp-hero-intro">Métricas locais de performance dos popups sem coleta de dados pessoais.</p>
 			</div>
@@ -49,7 +48,7 @@ $device_labels = [
 	<form method="get" id="mlpp-analytics-filters" class="mlpp-card" style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:16px;padding:14px 18px">
 		<input type="hidden" name="page" value="mlpp-analytics">
 		<div class="mlpp-field" style="margin:0;flex:1 1 160px">
-			<label for="mlpp-filter-period">Período <?php if ( ! mlpp_is_premium() ) : ?><span class="mlpp-chip" style="background:#fef3c7;color:#92400e;font-size:10px;margin-left:4px">Pro</span><?php endif; ?></label>
+			<label for="mlpp-filter-period">Período <?php if ( ! mlpp_is_premium() ) : ?><span class="mlpp-chip" style="background:#2D2D2D;color:#E8711A;font-size:10px;margin-left:4px">Pro</span><?php endif; ?></label>
 			<select id="mlpp-filter-period" name="period" <?php echo mlpp_is_premium() ? '' : 'disabled style="opacity:.5"'; ?>>
 				<option value="all"  <?php selected( $filters['period'] ?? 'all', 'all' );  ?>>Todos</option>
 				<option value="7d"   <?php selected( $filters['period'], '7d' );   ?>>Últimos 7 dias</option>
@@ -58,7 +57,7 @@ $device_labels = [
 			</select>
 		</div>
 		<div class="mlpp-field" style="margin:0;flex:1 1 200px">
-			<label for="mlpp-filter-popup">Popup <?php if ( ! mlpp_is_premium() ) : ?><span class="mlpp-chip" style="background:#fef3c7;color:#92400e;font-size:10px;margin-left:4px">Pro</span><?php endif; ?></label>
+			<label for="mlpp-filter-popup">Popup <?php if ( ! mlpp_is_premium() ) : ?><span class="mlpp-chip" style="background:#2D2D2D;color:#E8711A;font-size:10px;margin-left:4px">Pro</span><?php endif; ?></label>
 			<select id="mlpp-filter-popup" name="popup_id" <?php echo mlpp_is_premium() ? '' : 'disabled style="opacity:.5"'; ?>>
 				<option value="0">Todos os popups</option>
 				<?php foreach ( $popups as $p ) : ?>
@@ -69,7 +68,7 @@ $device_labels = [
 			</select>
 		</div>
 		<div class="mlpp-field" style="margin:0;flex:1 1 160px">
-			<label for="mlpp-filter-device">Dispositivo <?php if ( ! mlpp_is_premium() ) : ?><span class="mlpp-chip" style="background:#fef3c7;color:#92400e;font-size:10px;margin-left:4px">Pro</span><?php endif; ?></label>
+			<label for="mlpp-filter-device">Dispositivo <?php if ( ! mlpp_is_premium() ) : ?><span class="mlpp-chip" style="background:#2D2D2D;color:#E8711A;font-size:10px;margin-left:4px">Pro</span><?php endif; ?></label>
 			<select id="mlpp-filter-device" name="device" <?php echo mlpp_is_premium() ? '' : 'disabled style="opacity:.5"'; ?>>
 				<option value="">Todos</option>
 				<option value="desktop" <?php selected( $filters['device'], 'desktop' ); ?>>Desktop</option>
@@ -84,7 +83,7 @@ $device_labels = [
 	</form>
 
 	<?php if ( ! mlpp_is_premium() ) : ?>
-		<div class="mlpp-note" style="margin-bottom:16px;background:#fef3c7;color:#92400e">
+		<div class="mlpp-note" style="margin-bottom:16px;background:#2D2D2D;color:#E8711A">
 			🔑 <strong>Sem licença.</strong> Os filtros por período, popup e dispositivo ficam liberados com o teste grátis ou a licença. Ative em <a href="<?php echo esc_url( admin_url( MLPP_License::TAB_URL ) ); ?>">Configurações → Licença</a>.
 		</div>
 	<?php endif; ?>

@@ -58,6 +58,7 @@ require_once __DIR__ . '/stubs/wp-functions.php';
 require_once __DIR__ . '/wp-admin/includes/upgrade.php';
 
 // Load each plugin class so test files can exercise them in isolation.
+require_once MLPP_PLUGIN_DIR . 'includes/ml-comum/carregar.php';
 require_once MLPP_PLUGIN_DIR . 'includes/class-mlpp-security.php';
 require_once MLPP_PLUGIN_DIR . 'includes/class-mlpp-rules.php';
 require_once MLPP_PLUGIN_DIR . 'includes/class-mlpp-storage.php';

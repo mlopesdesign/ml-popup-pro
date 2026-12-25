@@ -3,7 +3,7 @@
  * ML Popup Pro – Licença.
  *
  * 1.6.0: a licença passa a ser emitida e conferida pelo site tools.mlopesdesign.com.br
- * (módulo ML License Hub, cliente ML_License_Client_V2). O servidor antigo
+ * (módulo ML License Hub, cliente ML_Comum_Licenca). O servidor antigo
  * (endpoint "license" do domínio antigo de licenças) não é mais consultado, e os campos
  * "Servidor" e "Produto" saíram da tela.
  *
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-require_once __DIR__ . '/class-ml-license-client.php';
+require_once __DIR__ . '/ml-comum/carregar.php';
 
 final class MLPP_License {
 
@@ -48,15 +48,15 @@ final class MLPP_License {
 	const LEGACY_OPTION_CACHE   = 'mlpp_license_cache';
 	const LEGACY_OPTION_PRODUCT = 'mlpp_product_id';
 
-	/** @var ML_License_Client_V2|null */
+	/** @var ML_Comum_Licenca|null */
 	private static $client = null;
 
 	/** @var bool|null Resultado guardado durante a requisição (zera quando a licença muda). */
 	private static $locked = null;
 
-	public static function client(): ML_License_Client_V2 {
+	public static function client(): ML_Comum_Licenca {
 		if ( null === self::$client ) {
-			self::$client = new ML_License_Client_V2(
+			self::$client = new ML_Comum_Licenca(
 				[
 					'api_base'   => self::API_BASE,
 					'product'    => self::PRODUCT_ID,

@@ -398,3 +398,24 @@ if ( ! function_exists( 'wp_remote_retrieve_response_code' ) ) {
 		return is_array( $response ) ? (int) ( $response['response']['code'] ?? 0 ) : 0;
 	}
 }
+
+// 1.7.0: o que o carregador ml-comum usa.
+if ( ! function_exists( 'wp_normalize_path' ) ) {
+	function wp_normalize_path( $path ) { return str_replace( '\\', '/', (string) $path ); }
+}
+if ( ! function_exists( 'wp_get_active_and_valid_plugins' ) ) {
+	function wp_get_active_and_valid_plugins() { return array(); }
+}
+if ( ! function_exists( 'is_multisite' ) ) {
+	function is_multisite() { return false; }
+}
+if ( ! function_exists( 'get_file_data' ) ) {
+	function get_file_data( $file, $headers ) {
+		$head = (string) file_get_contents( $file, false, null, 0, 8192 );
+		$out  = array();
+		foreach ( $headers as $key => $name ) {
+			$out[ $key ] = preg_match( '/^[ \t\/*#@]*' . preg_quote( $name, '/' ) . ':(.*)$/mi', $head, $m ) ? trim( $m[1] ) : '';
+		}
+		return $out;
+	}
+}

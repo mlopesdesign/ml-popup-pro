@@ -16,9 +16,8 @@ $action_labels = [
 <div class="mlpp-wrap mlpp-admin-wrap">
 	<section class="mlpp-hero">
 		<div class="mlpp-hero-brand">
-			<div class="mlpp-hero-mark"><img src="<?php echo esc_url( MLPP_PLUGIN_URL . 'admin/assets/logo.png' ); ?>" alt="ML Lopes Design" width="72" height="72" style="width:72px!important;height:72px!important;max-width:72px!important;max-height:72px!important;object-fit:contain!important;display:block!important;"></div>
+			<div class="ml-marca"><img src="<?php echo esc_url( MLPP_PLUGIN_URL . 'assets/images/logo-ml.svg' ); ?>" alt="ML Lopes Design" width="56" height="56"><div class="ml-marca-texto"><div class="ml-marca-nome">ML Popup Pro</div><span class="ml-marca-sub">Gerenciador de Pop-ups</span></div></div>
 			<div class="mlpp-hero-copy">
-				<span class="mlpp-hero-eyebrow">ML Popup Pro · Auditoria</span>
 				<h1>📜 Histórico de mudanças</h1>
 				<p class="mlpp-hero-intro">Quem editou/excluiu/atualizou cada popup. Útil pra compliance LGPD e investigação de bugs.</p>
 			</div>
