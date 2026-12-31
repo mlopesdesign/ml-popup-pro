@@ -526,3 +526,13 @@ body[class*="mlpp"] .notice a,body[class*="ml-popup-pro"] .notice a{color:#E8711
 .mlpp-admin-wrap select,.mlpp-admin-wrap select:hover,.mlpp-admin-wrap select:focus,.mlpp-admin-wrap select:active,.mlpp-admin-wrap select:disabled{color-scheme:dark;background-color:#2D2D2D!important;color:#FFFFFF!important}
 .mlpp-admin-wrap select option,.mlpp-admin-wrap select optgroup{background-color:#2D2D2D;color:#FFFFFF}
 .mlpp-admin-wrap select option:checked,.mlpp-admin-wrap select option:hover,.mlpp-admin-wrap select option:focus{background-color:#E8711A;color:#FFFFFF}
+
+/* Toasts legiveis: sucesso verde, erro vermelho, texto sempre com contraste. */
+html body .mlpp-toast.mlpp-toast-success{background:#1E7B34!important;border-color:#1E7B34!important;color:#FFFFFF!important}
+html body .mlpp-toast.mlpp-toast-success *,html body .mlpp-toast.mlpp-toast-success::before,html body .mlpp-toast.mlpp-toast-success *::before{color:#FFFFFF!important;fill:#FFFFFF!important}
+html body .mlpp-toast.mlpp-toast-error{background:#B42318!important;border-color:#B42318!important;color:#FFFFFF!important}
+html body .mlpp-toast.mlpp-toast-error *,html body .mlpp-toast.mlpp-toast-error::before,html body .mlpp-toast.mlpp-toast-error *::before{color:#FFFFFF!important;fill:#FFFFFF!important}
+html body .mlpp-toast.mlpp-toast-warning{background:#E8711A!important;border-color:#E8711A!important;color:#1F1F1F!important}
+html body .mlpp-toast.mlpp-toast-warning *,html body .mlpp-toast.mlpp-toast-warning::before,html body .mlpp-toast.mlpp-toast-warning *::before{color:#1F1F1F!important;fill:#1F1F1F!important}
+html body .mlpp-toast.mlpp-toast-info{background:#2D2D2D!important;border-color:#2D2D2D!important;color:#FFFFFF!important}
+html body .mlpp-toast.mlpp-toast-info *,html body .mlpp-toast.mlpp-toast-info::before,html body .mlpp-toast.mlpp-toast-info *::before{color:#FFFFFF!important;fill:#FFFFFF!important}
